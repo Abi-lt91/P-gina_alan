@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detector de Riesgo de Incendio</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #eef2f3;
+        padding: 20px;
+        text-align: center;
+    }
+    .card {
+        width: 380px;
+        background: white;
+        padding: 20px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input[type="range"] {
+        width: 100%;
+    }
+    #resultado {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 10px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+</style>
+</head>
+<body>
+
+<h2>Detector de Riesgo de Incendio (IA Basada en Reglas)</h2>
+
+<div class="card">
+    <label>Temperatura: <span id="tempVal">25</span> °C</label>
+    <input type="range" id="temp" min="0" max="60" value="25">
+
+    <br><br>
+
+    <label>Humedad: <span id="humVal">50</span> %</label>
+    <input type="range" id="hum" min="0" max="100" value="50">
+
+    <br><br>
+
+    <label>Viento: <span id="windVal">10</span> km/h</label>
+    <input type="range" id="wind" min="0" max="80" value="10">
+
+    <div id="resultado">Riesgo: Bajo</div>
+</div>
+
+<script>
+    const temp = document.getElementById("temp");
+    const hum = document.getElementById("hum");
+    const wind = document.getElementById("wind");
+
+    const tempVal = document.getElementById("tempVal");
+    const humVal = document.getElementById("humVal");
+    const windVal = document.getElementById("windVal");
+
+    const resultado = document.getElementById("resultado");
+
+    function evaluarRiesgo(T, H, W) {
+        // ------------------------------
+        // SISTEMA EXPERTO (REGLAS IA)
+        // ------------------------------
+
+        // Regla 1: Riesgo MUY ALTO
+        if (T > 40 && H < 30 && W > 40) {
+            return {nivel: "Muy Alto", color: "#ff0000"};
+        }
+
+        // Regla 2: Riesgo ALTO
+        if (T > 35 && H < 40) {
+            return {nivel: "Alto", color: "#ff6600"};
+        }
+
+        // Regla 3: Riesgo MEDIO
+        if (T > 25 && H < 60) {
+            return {nivel: "Medio", color: "#ffaa00"};
+        }
+
+        // Regla 4: Riesgo BAJO
+        return {nivel: "Bajo", color: "#00aa44"};
+    }
+
+    function actualizar() {
+        let T = parseInt(temp.value);
+        let H = parseInt(hum.value);
+        let W = parseInt(wind.value);
+
+        tempVal.textContent = T;
+        humVal.textContent = H;
+        windVal.textContent = W;
+
+        let riesgo = evaluarRiesgo(T, H, W);
+
+        resultado.textContent = "Riesgo: " + riesgo.nivel;
+        resultado.style.background = riesgo.color;
+        resultado.style.color = "white";
+    }
+
+    temp.addEventListener("input", actualizar);
+    hum.addEventListener("input", actualizar);
+    wind.addEventListener("input", actualizar);
+
+    actualizar();
+</script>
+
+</body>
+</html>
